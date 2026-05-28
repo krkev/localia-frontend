@@ -80,11 +80,7 @@ const FAQList: FAQProps[] = [
         href="#"
         class="text-muted-foreground"
       >
-        <a
-          href="#"
-          class="underline"
-          >Contact us</a
-        >
+        Contact us
       </a>
     </h3>
   </section>

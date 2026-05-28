@@ -14,6 +14,11 @@ module.exports = {
   ],
 
   theme: {
+    fontFamily: {
+      sans: ["Inter", "Roboto", "sans-serif"],
+      inter: ["Inter", "sans-serif"],
+      roboto: ["Roboto", "sans-serif"],
+    },
     container: {
       center: true,
       padding: "1.5rem",

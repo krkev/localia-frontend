@@ -1,7 +1,15 @@
 <script lang="ts" setup>
 import { ref } from "vue";
+import { RouterLink } from "vue-router";
 
 import { useColorMode } from "@vueuse/core";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+
+import { ChevronsDown, Menu } from "lucide-vue-next";
+import ToggleTheme from "./ToggleTheme.vue";
+
+
 const mode = useColorMode();
 mode.value = "dark";
 
@@ -22,16 +30,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 
-import { ChevronsDown, Menu } from "lucide-vue-next";
-import GithubIcon from "@/icons/GithubIcon.vue";
-import ToggleTheme from "./ToggleTheme.vue";
 
 interface RouteProps {
   href: string;
   label: string;
+  isInternal?: boolean;
 }
 
 interface FeatureProps {
@@ -41,20 +45,17 @@ interface FeatureProps {
 
 const routeList: RouteProps[] = [
   {
-    href: "#testimonials",
+    href: "/",
     label: "Testimonials",
   },
   {
-    href: "#team",
-    label: "Team",
+    href: "/search",
+    label: "Explore",
+    isInternal: true,
   },
   {
     href: "#contact",
     label: "Contact",
-  },
-  {
-    href: "#faq",
-    label: "FAQ",
   },
 ];
 
@@ -86,14 +87,14 @@ const isOpen = ref<boolean>(false);
       'w-[90%] md:w-[70%] lg:w-[75%] lg:max-w-screen-xl top-5 mx-auto sticky border z-40 rounded-2xl flex justify-between items-center p-2 bg-card shadow-md': true,
     }"
   >
-    <a
-      href="/"
-      class="font-bold text-lg flex items-center"
+    <RouterLink
+      to="/"
+      class="font-bold text-lg flex items-center hover:opacity-80 transition-opacity"
     >
       <ChevronsDown
         class="bg-gradient-to-tr from-primary via-primary/70 to-primary rounded-lg w-9 h-9 mr-2 border text-white"
       />
-      ShadcnVue</a
+      Localia</RouterLink
     >
     <!-- Mobile -->
     <div class="flex items-center lg:hidden">
@@ -112,27 +113,35 @@ const isOpen = ref<boolean>(false);
           <div>
             <SheetHeader class="mb-4 ml-4">
               <SheetTitle class="flex items-center">
-                <a
-                  href="/"
-                  class="flex items-center"
+                <RouterLink
+                  to="/"
+                  class="flex items-center hover:opacity-80 transition-opacity"
                 >
                   <ChevronsDown
                     class="bg-gradient-to-tr from-primary/70 via-primary to-primary/70 rounded-lg size-9 mr-2 border text-white"
                   />
-                  ShadcnVue
-                </a>
+                  Localia
+                </RouterLink>
               </SheetTitle>
             </SheetHeader>
 
             <div class="flex flex-col gap-2">
               <Button
-                v-for="{ href, label } in routeList"
+                v-for="{ href, label, isInternal } in routeList"
                 :key="label"
                 as-child
                 variant="ghost"
                 class="justify-start text-base"
               >
+                <RouterLink
+                  v-if="isInternal"
+                  :to="href"
+                  @click="isOpen = false"
+                >
+                  {{ label }}
+                </RouterLink>
                 <a
+                  v-else
                   @click="isOpen = false"
                   :href="href"
                 >
@@ -185,39 +194,53 @@ const isOpen = ref<boolean>(false);
 
         <NavigationMenuItem>
           <NavigationMenuLink asChild>
-            <Button
-              v-for="{ href, label } in routeList"
-              :key="label"
-              as-child
-              variant="ghost"
-              class="justify-start text-base"
-            >
-              <a :href="href">
-                {{ label }}
-              </a>
-            </Button>
+            <div class="flex gap-1">
+              <Button
+                v-for="{ href, label, isInternal } in routeList"
+                :key="label"
+                as-child
+                variant="ghost"
+                class="justify-start text-base"
+              >
+                <RouterLink
+                  v-if="isInternal"
+                  :to="href"
+                >
+                  {{ label }}
+                </RouterLink>
+                <a
+                  v-else
+                  :href="href"
+                >
+                  {{ label }}
+                </a>
+              </Button>
+            </div>
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
 
-    <div class="hidden lg:flex">
-      <ToggleTheme />
 
-      <Button
-        as-child
-        size="sm"
-        variant="ghost"
-        aria-label="View on GitHub"
-      >
-        <a
-          aria-label="View on GitHub"
-          href="https://github.com/leoMirandaa/shadcn-vue-landing-page.git"
-          target="_blank"
-        >
-          <GithubIcon class="size-5" />
-        </a>
-      </Button>
+    <Button>
+
+      <RouterLink
+      to="/login">
+      <p>Lgoin</p>
+    </RouterLink>
+  </Button>
+
+  <Button>
+    <RouterLink
+    to="/register">
+    <p>Register</p>
+  </RouterLink>
+</Button>
+<div class="hidden lg:flex">
+
+    <ToggleTheme />
+
+      
     </div>
   </header>
 </template>

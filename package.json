@@ -1,6 +1,6 @@
 {
-  "name": "shadcn-vue-landing-page",
-  "description": "Shadcn/Vue landing page template using Vue, Shadcn/Vue + TypeScript + Tailwind CSS.",
+  "name": "localia",
+  "description": "Localia landing page template using Vue, TypeScript + Tailwind CSS.",
   "version": "0.1.1",
   "author": {
     "name": "Leopoldo Miranda",
@@ -28,6 +28,7 @@
     "@selemondev/vue3-marquee": "^0.0.8",
     "@vee-validate/zod": "^4.13.2",
     "@vueuse/core": "^11.1.0",
+    "axios": "^1.16.1",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "embla-carousel": "^8.3.0",
@@ -38,6 +39,7 @@
     "tailwindcss-animate": "^1.0.7",
     "vee-validate": "^4.13.2",
     "vue": "^3.5.12",
+    "vue-router": "^5.0.7",
     "zod": "^3.23.8"
   },
   "devDependencies": {
